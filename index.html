@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manon Lammers Massagoloog – Ontspanning die je lichaam verdient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-pale: #F5EDD8;
+    --white: #FDFCF8;
+    --off-white: #F9F6EF;
+    --stone: #EDE8DF;
+    --text-dark: #2C2820;
+    --text-mid: #6B6156;
+    --text-light: #9E9085;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--text-dark);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--off-white); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4vw;
+    background: rgba(253,252,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    transition: padding var(--transition);
+  }
+  nav.scrolled { padding: 1rem 4vw; }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--gold);
+    border: none;
+    padding: 0.65rem 1.6rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
+  }
+  .nav-cta:hover { background: var(--text-dark); transform: translateY(-1px); }
+
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--text-dark); transition: var(--transition); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 5vw 6rem 8vw;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-mid);
+    max-width: 400px;
+    margin-bottom: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--gold);
+    border: none;
+    padding: 1rem 2.2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  }
+  .btn-primary:hover {
+    background: var(--text-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(44,40,32,0.15);
+  }
+  .btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    background: transparent;
+    border: 1px solid var(--stone);
+    padding: 1rem 2rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color var(--transition), color var(--transition);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.4s forwards;
+  }
+  .hero-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.05);
+    animation: slowZoom 8s 1s forwards;
+  }
+  .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--white) 0%, transparent 30%);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 8vw;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--gold-light);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--gold);
+    animation: lineSlide 2s 2s infinite;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 8vw; }
+
+  .section-tag {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .divider {
+    width: 50px; height: 1px;
+    background: var(--gold);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  /* ── OVER MANON ── */
+  .about {
+    background: var(--off-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  .about-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--transition);
+  }
+  .about-image:hover img { transform: scale(1.03); }
+  .about-image::before {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border: 1px solid var(--gold-light);
+    z-index: -1;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 110px; height: 110px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(201,169,110,0.35);
+  }
+  .about-badge strong {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .about-badge span {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    color: var(--text-mid);
+    margin-bottom: 1.4rem;
+    max-width: 480px;
+  }
+
+  .about-qualities {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .quality {
+    padding: 1.2rem 1.4rem;
+    background: var(--white);
+    border-left: 2px solid var(--gold-light);
+    transition: border-color var(--transition);
+  }
+  .quality:hover { border-color: var(--gold); }
+  .quality-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+  }
+  .quality p { font-size: 0.85rem; color: var(--text-light); margin: 0; }
+
+  /* ── DIENSTEN ── */
+  .services { background: var(--white); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .services-intro { font-size: 1rem; color: var(--text-mid); max-width: 420px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--stone);
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 2.5rem 2rem;
+    transition: background var(--transition), transform var(--transition);
+    cursor: default;
+  }
+  .service-card:hover {
+    background: var(--gold-pale);
+    transform: translateY(-4px);
+  }
+
+  .service-icon {
+    width: 36px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 1.8rem;
+    transition: width var(--transition);
+  }
+  .service-card:hover .service-icon { width: 56px; }
+
+  .service-name {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 1.8rem;
+  }
+
+  .price-list { list-style: none; }
+  .price-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--stone);
+    font-size: 0.88rem;
+  }
+  .price-item:last-child { border-bottom: none; }
+  .price-duration { color: var(--text-mid); }
+  .price-amount {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  .services-note {
+    margin-top: 2.5rem;
+    padding: 1.2rem 1.8rem;
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    font-size: 0.85rem;
+    color: var(--text-mid);
+  }
+
+  /* ── WHY ── */
+  .why {
+    background: var(--text-dark);
+    padding: 7rem 8vw;
+  }
+
+  .why .section-tag { color: var(--gold-light); }
+  .why .section-title { color: var(--white); }
+  .why .divider { background: var(--gold); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3.5rem;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .why-item {
+    background: var(--text-dark);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: background var(--transition);
+  }
+  .why-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background var(--transition);
+  }
+  .why-item:hover { background: rgba(255,255,255,0.04); }
+  .why-item:hover::before { background: var(--gold); }
+
+  .why-number {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.2);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .why-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+
+  .why-text { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--off-white); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .review-card:hover {
+    box-shadow: 0 20px 50px rgba(44,40,32,0.07);
+    transform: translateY(-3px);
+  }
+
+  .review-quote {
+    font-family: var(--serif);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--gold-light);
+    margin-bottom: -1rem;
+  }
+
+  .review-text {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+  }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .review-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--stone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .review-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dark);
+  }
+  .review-stars {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  /* ── CTA ── */
+  .cta {
+    background: linear-gradient(135deg, var(--gold-pale) 0%, var(--stone) 100%);
+    text-align: center;
+    padding: 8rem 8vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.15);
+    pointer-events: none;
+  }
+  .cta::after {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.2);
+    pointer-events: none;
+  }
+
+  .cta .section-tag { display: block; text-align: center; }
+  .cta .section-title { font-size: clamp(2.2rem, 4vw, 3.5rem); }
+  .cta .divider { margin: 1.5rem auto 2rem; }
+  .cta p { font-size: 1rem; color: var(--text-mid); max-width: 420px; margin: 0 auto 2.5rem; }
+  .cta-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+  }
+
+  .contact-info h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .location-card {
+    padding: 1.5rem 1.8rem;
+    border: 1px solid var(--stone);
+    margin-bottom: 1rem;
+    transition: border-color var(--transition);
+  }
+  .location-card:hover { border-color: var(--gold-light); }
+
+  .location-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--gold-pale);
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .location-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+  }
+  .location-address { font-size: 0.85rem; color: var(--text-light); }
+
+  .contact-channels { margin-top: 2rem; }
+  .channel-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--stone);
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+  .channel-item:hover { color: var(--gold); }
+  .channel-icon {
+    width: 34px; height: 34px;
+    background: var(--stone);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition);
+  }
+  .channel-item:hover .channel-icon { background: var(--gold-pale); }
+  .channel-icon svg { width: 14px; height: 14px; fill: var(--gold); }
+
+  .contact-hours h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .hours-grid { display: grid; gap: 0; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--stone);
+    font-size: 0.88rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: var(--text-mid); }
+  .hours-time { color: var(--text-dark); font-weight: 400; }
+  .hours-time.closed { color: var(--text-light); font-style: italic; }
+
+  .hours-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.4rem;
+    background: var(--gold-pale);
+    border-left: 2px solid var(--gold);
+    font-size: 0.82rem;
+    color: var(--text-mid);
+  }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.8rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: #25D366;
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    transition: background var(--transition), transform var(--transition);
+    border-radius: 2px;
+  }
+  .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); }
+  .whatsapp-btn svg { width: 18px; height: 18px; fill: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 3rem 8vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--gold); }
+
+  .footer-tagline {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.3rem;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-line {
+    width: 1px; height: 40px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-gold-line {
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slowZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1); }
+  }
+  @keyframes lineSlide {
+    from { left: -100%; }
+    to { left: 100%; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 9rem 6vw 4rem; }
+    .hero-image { height: 50vw; }
+    .hero-image::after { background: linear-gradient(to bottom, var(--white) 0%, transparent 40%); }
+    .hero-scroll { display: none; }
+
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 6vw; }
+    .about-image { max-width: 380px; margin: 0 auto; }
+
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { padding: 2rem 1.5rem; }
+
+    .why-grid { grid-template-columns: 1fr; gap: 2px; }
+
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: var(--white);
+      padding: 1.5rem 6vw;
+      border-bottom: 1px solid var(--stone);
+      gap: 1.2rem;
+    }
+    .nav-hamburger { display: flex; }
+    nav { position: fixed; }
+
+    section { padding: 5rem 6vw; }
+    .why { padding: 5rem 6vw; }
+    .cta { padding: 6rem 6vw; }
+    .contact { padding: 5rem 6vw; }
+
+    footer {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-line { display: none; }
+  }
+
+  @media (max-width: 540px) {
+    .about-qualities { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Manon Lammers <span>Massagoloog</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#diensten">Diensten</a></li>
+    <li><a href="#over">Over Manon</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/31624222151" target="_blank" class="nav-cta">Boek Afspraak</a>
+  <div class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-tag">Massagepraktijk · Valkenswaard & Lommel</span>
+    <h1>Ontspanning die<br>je lichaam <em>verdient</em></h1>
+    <p class="hero-sub">Professionele massage met een warme, persoonlijke aanpak. Kom tot rust, herstel je balans — helemaal op jouw tempo.</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/31624222151" target="_blank" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Boek via WhatsApp
+      </a>
+      <a href="#diensten" class="btn-secondary">Bekijk diensten</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=80&fit=crop" alt="Luxe massageruimte">
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- OVER MANON -->
+<section class="about" id="over">
+  <div class="about-image reveal">
+    <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&q=80&fit=crop" alt="Manon Lammers Massagoloog">
+    <div class="about-badge">
+      <strong>10+</strong>
+      <span>jaar<br>ervaring</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <span class="section-tag reveal">Over mij</span>
+    <h2 class="section-title reveal">In goede handen,<br>vanaf het eerste <em>moment</em></h2>
+    <div class="divider reveal"></div>
+    <p class="reveal">Manon heeft een warme, rustige uitstraling die je meteen op je gemak stelt. Zodra je binnenkomt, voel je dat je in goede handen bent — professioneel, persoonlijk en volledig aanwezig.</p>
+    <p class="reveal reveal-delay-1">Elke behandeling wordt afgestemd op jouw lichamelijke behoeften en wensen. Of je nu gespannen spieren wilt verlichten of gewoon even volledig wilt loslaten — Manon begeleid je op jouw eigen tempo.</p>
+    <div class="about-qualities">
+      <div class="quality reveal reveal-delay-1">
+        <div class="quality-title">Persoonlijke aanpak</div>
+        <p>Elke massage op maat, afgestemd op jouw lichaam en behoeften.</p>
+      </div>
+      <div class="quality reveal reveal-delay-2">
+        <div class="quality-title">Gecertificeerd massagoloog</div>
+        <p>Professioneel opgeleid met jarenlange praktijkervaring.</p>
+      </div>
+      <div class="quality reveal reveal-delay-1">
+        <div class="quality-title">Rustgevende omgeving</div>
+        <p>Een plek waar je volledig los kunt laten.</p>
+      </div>
+      <div class="quality reveal reveal-delay-2">
+        <div class="quality-title">Op afspraak</div>
+        <p>Jouw tijd is kostbaar — geen wachttijden, altijd aandacht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section class="services" id="diensten">
+  <div class="services-header">
+    <div>
+      <span class="section-tag reveal">Behandelingen</span>
+      <h2 class="section-title reveal">Kies jouw<br>moment van <em>rust</em></h2>
+      <div class="divider reveal"></div>
+    </div>
+    <p class="services-intro reveal">Van gerichte sportmassage tot diepe ontspanning — elke behandeling is een investering in jouw welzijn. Alle sessies zijn op afspraak.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-icon"></div>
+      <div class="service-name">Nek · Schouder<br>& Rugmassage</div>
+      <p class="service-desc">Gericht werken aan spiergroepen die dagelijks onder druk staan. Ook geschikt als sportmassage.</p>
+      <ul class="price-list">
+        <li class="price-item"><span class="price-duration">25 minuten</span><span class="price-amount">€ 36</span></li>
+        <li class="price-item"><span class="price-duration">55 minuten</span><span class="price-amount">€ 55</span></li>
+        <li class="price-item"><span class="price-duration">85 minuten</span><span class="price-amount">€ 76</span></li>
+        <li class="price-item"><span class="price-duration">115 minuten</span><span class="price-amount">€ 96</span></li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"></div>
+      <div class="service-name">Ontspannings&shy;massage</div>
+      <p class="service-desc">Volledig loslaten van hoofd tot voeten. Ideaal bij stress, vermoeidheid of gewoon als cadeau aan jezelf.</p>
+      <ul class="price-list">
+        <li class="price-item"><span class="price-duration">55 minuten</span><span class="price-amount">€ 50</span></li>
+        <li class="price-item"><span class="price-duration">85 minuten</span><span class="price-amount">€ 70</span></li>
+        <li class="price-item"><span class="price-duration">115 minuten</span><span class="price-amount">€ 89</span></li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"></div>
+      <div class="service-name">Zwangerschaps&shy;massage</div>
+      <p class="service-desc">Speciaal afgestemd op de veranderende behoeften van het lichaam tijdens de zwangerschap. Zacht, veilig en herstellend.</p>
+      <ul class="price-list">
+        <li class="price-item"><span class="price-duration">25 minuten</span><span class="price-amount">€ 36</span></li>
+        <li class="price-item"><span class="price-duration">55 minuten</span><span class="price-amount">€ 55</span></li>
+        <li class="price-item"><span class="price-duration">85 minuten</span><span class="price-amount">€ 76</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <p class="services-note reveal">✦ Alle behandelingen zijn uitsluitend op afspraak. Neem contact op via WhatsApp of e-mail om jouw moment te reserveren.</p>
+</section>
+
+<!-- WHY -->
+<section class="why" id="waarom">
+  <span class="section-tag reveal">Waarom Manon</span>
+  <h2 class="section-title reveal">Meer dan een massage —<br>een <em>ervaring</em></h2>
+  <div class="divider reveal"></div>
+
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-number">01</div>
+      <div class="why-title">Persoonlijk & betrokken</div>
+      <p class="why-text">Geen vaste routines. Manon luistert naar jouw klachten, wensen en ritme — en past de behandeling volledig op jou aan.</p>
+    </div>
+    <div class="why-item reveal reveal-delay-1">
+      <div class="why-number">02</div>
+      <div class="why-title">Rustgevend & professioneel</div>
+      <p class="why-text">In een kalme, zorgvuldig ingerichte ruimte laat je alles los. Rustig, puur en precies wat je nodig hebt.</p>
+    </div>
+    <div class="why-item reveal reveal-delay-2">
+      <div class="why-number">03</div>
+      <div class="why-title">Twee locaties, één aanpak</div>
+      <p class="why-text">Bereikbaar in zowel Valkenswaard als Lommel. Altijd dichtbij, altijd met dezelfde toewijding en zorg.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <span class="section-tag reveal">Ervaringen</span>
+  <h2 class="section-title reveal">Wat cliënten <em>zeggen</em></h2>
+  <div class="divider reveal"></div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-quote">"</div>
+      <p class="review-text">Ik ga altijd erg graag naar Manon. Ze masseert fantastisch en is een warm, lief en rustig persoon. Ik kom helemaal tot rust tijdens mijn massage. Het is iedere keer weer een cadeautje voor mezelf.</p>
+      <div class="review-author">
+        <div class="review-avatar">V</div>
+        <div>
+          <div class="review-name">Vanessa</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-quote">"</div>
+      <p class="review-text">Hele fijne en rustgevende massage gehad. Manon luistert goed naar klachten en zorgt dat je volledig ontspannen vertrekt. Zeker een aanrader!</p>
+      <div class="review-author">
+        <div class="review-avatar">C</div>
+        <div>
+          <div class="review-name">Coen</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <span class="section-tag reveal">Klaar voor ontspanning?</span>
+  <h2 class="section-title reveal">Plan jouw moment<br>van <em>rust</em></h2>
+  <div class="divider"></div>
+  <p class="reveal">Gun jezelf de zorg die je verdient. Boek eenvoudig via WhatsApp en Manon neemt snel contact met je op.</p>
+  <div class="cta-buttons reveal">
+    <a href="https://wa.me/31624222151" target="_blank" class="btn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Boek via WhatsApp
+    </a>
+    <a href="mailto:manonlammersmassagoloog@hotmail.com" class="btn-secondary">Stuur een e-mail</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <span class="section-tag reveal">Contact & Locaties</span>
+  <h2 class="section-title reveal">Waar vind<br>je <em>ons</em></h2>
+  <div class="divider reveal"></div>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3 class="reveal">Locaties</h3>
+
+      <div class="location-card reveal">
+        <span class="location-badge">Nederland</span>
+        <div class="location-name">Valkenswaard</div>
+        <div class="location-address">Pater van den Elsenstraat 1<br>Valkenswaard</div>
+      </div>
+
+      <div class="location-card reveal reveal-delay-1">
+        <span class="location-badge">België</span>
+        <div class="location-name">Lommel</div>
+        <div class="location-address">Slinkerstraat 11<br>3920 Lommel</div>
+      </div>
+
+      <div class="contact-channels reveal">
+        <a href="tel:+31624222151" class="channel-item">
+          <span class="channel-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </span>
+          +31 6 24222151
+        </a>
+        <a href="https://wa.me/31624222151" target="_blank" class="channel-item">
+          <span class="channel-icon">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </span>
+          WhatsApp — Boek direct
+        </a>
+        <a href="mailto:manonlammersmassagoloog@hotmail.com" class="channel-item">
+          <span class="channel-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          manonlammersmassagoloog@hotmail.com
+        </a>
+      </div>
+
+      <a href="https://wa.me/31624222151" target="_blank" class="whatsapp-btn reveal">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Boek nu via WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-hours">
+      <h3 class="reveal">Openingstijden</h3>
+      <div class="hours-grid reveal">
+        <div class="hours-row"><span class="hours-day">Maandag</span><span class="hours-time">09:00 – 18:30</span></div>
+        <div class="hours-row"><span class="hours-day">Dinsdag</span><span class="hours-time">09:00 – 18:00</span></div>
+        <div class="hours-row"><span class="hours-day">Woensdag</span><span class="hours-time">09:00 – 18:30</span></div>
+        <div class="hours-row"><span class="hours-day">Donderdag</span><span class="hours-time">09:00 – 18:30</span></div>
+        <div class="hours-row"><span class="hours-day">Vrijdag</span><span class="hours-time">09:00 – 18:00</span></div>
+        <div class="hours-row"><span class="hours-day">Zaterdag</span><span class="hours-time closed">Gesloten</span></div>
+        <div class="hours-row"><span class="hours-day">Zondag</span><span class="hours-time closed">Gesloten</span></div>
+      </div>
+      <p class="hours-note reveal">✦ Alle behandelingen zijn uitsluitend op afspraak. Plan jouw afspraak eenvoudig via WhatsApp of e-mail.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-gold-line"></div>
+<footer>
+  <div>
+    <div class="footer-logo">Manon Lammers <span>Massagoloog</span></div>
+    <div class="footer-tagline">Ontspanning · Welzijn · Vakmanschap</div>
+  </div>
+  <div class="footer-line"></div>
+  <div class="footer-copy">© 2025 Manon Lammers Massagoloog · Valkenswaard & Lommel</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
